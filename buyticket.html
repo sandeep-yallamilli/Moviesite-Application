@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Options</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #e0eafc, #cfdef3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .container h2 {
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      background-color: #fafafa;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .card span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Select a Payment Method</h2>
+    <div class="payment-methods">
+      <div class="card" onclick="processPayment('Google Pay')">
+        <img src="images/google-pay-icon.png" alt="Google Pay">
+        <span>Google Pay</span>
+      </div>
+      <div class="card" onclick="processPayment('PhonePe')">
+        <img src="images/phonepe-icon.png" alt="PhonePe">
+        <span>PhonePe</span>
+      </div>
+      <div class="card" onclick="processPayment('Paytm')">
+        <img src="images/paytm-icon.png" alt="Paytm">
+        <span>Paytm</span>
+      </div>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <script>
+    function processPayment(service) {
+      const status = document.getElementById('status');
+      status.textContent = `Processing payment via ${service}...`;
+      setTimeout(() => {
+        alert(`${service} payment is a demo. Integrate real APIs for live payments.`);
+        status.textContent = '';
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
